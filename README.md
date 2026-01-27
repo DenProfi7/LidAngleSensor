@@ -55,6 +55,64 @@ LEGO Batman 3: Beyond Gotham. But you knew that already.
 
 Yes, never click "Start Audio". But this energy isn't encouraged.
 
+## Installation
+
+**📖 Detailed Installation Guides:**
+- [INSTALL.md](INSTALL.md) - Complete installation guide (English)
+- [INSTALL_RU.md](INSTALL_RU.md) - Полное руководство по установке (Russian)
+
+### Option 1: Download Pre-built App (Easiest)
+1. Go to the [Releases](https://github.com/DenProfi7/LidAngleSensor/releases) page
+2. Download the latest `LidAngleSensor.app.zip`
+3. Unzip the file
+4. Move `LidAngleSensor.app` to your Applications folder
+5. Right-click the app and select "Open" (required for first launch due to macOS security)
+
+### Option 2: Build from Source
+**Requirements:**
+- macOS
+- Xcode (tested with Xcode 26, but should work with recent versions)
+
+**Steps:**
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/DenProfi7/LidAngleSensor.git
+   cd LidAngleSensor
+   ```
+
+2. Open the project in Xcode:
+   ```bash
+   open LidAngleSensor.xcodeproj
+   ```
+
+3. Build and run the project:
+   - Press `⌘R` or click the "Play" button in Xcode
+   - Or use the command line:
+   ```bash
+   xcodebuild -project LidAngleSensor.xcodeproj -scheme LidAngleSensor -configuration Release build
+   ```
+
+4. The built app will be in:
+   ```
+   ~/Library/Developer/Xcode/DerivedData/LidAngleSensor-*/Build/Products/Release/LidAngleSensor.app
+   ```
+
+5. Copy it to your Applications folder
+
+### Option 3: Quick Install Script
+For convenience, use the provided installation script:
+```bash
+chmod +x install.sh  # Make script executable (first time only)
+./install.sh
+```
+
+Or run without making it executable:
+```bash
+bash install.sh
+```
+
+This will build the app and copy it to your Applications folder.
+
 ## Building
 
 According to [this issue](https://github.com/samhenrigold/LidAngleSensor/issues/12), building requires having Xcode installed. I've only tested this on Xcode 26. YMMV.
