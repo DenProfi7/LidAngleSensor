@@ -116,6 +116,11 @@ Use the provided installation script for a streamlined build and install process
    ```bash
    chmod +x install.sh
    ```
+   
+   Or alternatively, run it directly with bash (no chmod needed):
+   ```bash
+   bash install.sh
+   ```
 
 2. **Run the installation script**
    ```bash
@@ -126,7 +131,8 @@ Use the provided installation script for a streamlined build and install process
    - The script will:
      - Check for Xcode installation
      - Build the application
-     - Copy it to Applications folder
+     - Ask for confirmation before removing any existing installation
+     - Copy it to Applications folder (may request admin password)
      - Provide instructions for first launch
 
 ## Troubleshooting

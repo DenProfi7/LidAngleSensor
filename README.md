@@ -102,7 +102,13 @@ Yes, never click "Start Audio". But this energy isn't encouraged.
 ### Option 3: Quick Install Script
 For convenience, use the provided installation script:
 ```bash
+chmod +x install.sh  # Make script executable (first time only)
 ./install.sh
+```
+
+Or run without making it executable:
+```bash
+bash install.sh
 ```
 
 This will build the app and copy it to your Applications folder.

@@ -73,7 +73,7 @@ fi
 
 # Find the built application
 print_info "Locating built application..."
-APP_PATH=$(find ~/Library/Developer/Xcode/DerivedData -name "LidAngleSensor.app" -path "*/Release/*" 2>/dev/null | head -n 1)
+APP_PATH=$(find ~/Library/Developer/Xcode/DerivedData -name "LidAngleSensor.app" -path "*/Release/*" 2>/dev/null | xargs ls -t 2>/dev/null | head -n 1)
 
 if [ -z "$APP_PATH" ]; then
     print_error "Could not find built application"
@@ -93,16 +93,33 @@ fi
 
 # Remove old version if exists
 if [ -d "$INSTALL_PATH" ]; then
-    print_info "Removing existing installation..."
-    $USE_SUDO rm -rf "$INSTALL_PATH"
+    print_info "Found existing installation at $INSTALL_PATH"
+    read -p "Remove existing installation? (y/N): " -n 1 -r
+    echo
+    if [[ $REPLY =~ ^[Yy]$ ]]; then
+        print_info "Removing existing installation..."
+        $USE_SUDO rm -rf "$INSTALL_PATH"
+    else
+        print_error "Installation cancelled by user"
+        exit 1
+    fi
 fi
 
 # Copy the application
 print_info "Installing to /Applications..."
-if $USE_SUDO cp -R "$APP_PATH" "$INSTALL_PATH"; then
+if [ -n "$USE_SUDO" ]; then
+    echo "Administrator password may be required..."
+fi
+
+if $USE_SUDO cp -R "$APP_PATH" "$INSTALL_PATH" 2>/dev/null; then
     print_success "Installation successful!"
 else
-    print_error "Installation failed"
+    EXIT_CODE=$?
+    if [ $EXIT_CODE -eq 1 ] && [ -n "$USE_SUDO" ]; then
+        print_error "Installation failed - sudo operation was cancelled or permission denied"
+    else
+        print_error "Installation failed with exit code $EXIT_CODE"
+    fi
     exit 1
 fi
 
